@@ -7,6 +7,8 @@ const theme = {
     textLight: '#ffffff',
     border: '#eaeaea',
     error: '#ff4d4f',
+    backgroundCard: '#fff',
+    textMuted: '#6B7280'
   },
   fonts: {
     main: 'Inter, sans-serif',
@@ -37,6 +39,10 @@ const theme = {
   transitions: {
     default: '0.2s ease-in-out',
   },
+  radii: {
+    default: '12px'
+  },
+    
 };
 
 export default theme;

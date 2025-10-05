@@ -204,42 +204,74 @@ export default function AdminPage() {
             </S.SpinnerWrapper>
           ) : (
             <>
-              <S.Table>
-                <thead>
-                  <tr>
-                    <th>Post</th>
-                    <th>Autor</th>
-                    <th>Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredPosts.map((post) => (
-                    <tr key={post._id}>
-                      <td>
-                        <S.PostTitle>{post.title}</S.PostTitle>
-                        <Text size="small">
-                          {post.content.substring(0, 80)}...
-                        </Text>
-                      </td>
-                      <td>{post.author}</td>
-                      <td>
-                        <S.Actions>
-                          {/* ADICIONADO: onClick para o botão Editar */}
-                          <Button variant="ghost" onClick={() => handleEditClick(post)}>
-                            Editar
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            onClick={() => handleDeleteClick(post)}
-                          >
-                            Excluir
-                          </Button>
-                        </S.Actions>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </S.Table>
+              <>
+  {/* DESKTOP: Tabela */}
+  <S.TableOnly>
+    <S.Table>
+      <thead>
+        <tr>
+          <th>Post</th>
+          <th>Autor</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {filteredPosts.map((post) => (
+          <tr key={post._id}>
+            <td>
+              <S.PostTitle>{post.title}</S.PostTitle>
+
+              {/* Substitui substring por clamp (usa o conteúdo inteiro) */}
+              <S.Snippet title={post.content}>{post.content}</S.Snippet>
+            </td>
+
+            <td>{post.author}</td>
+
+            <td>
+              <S.Actions>
+                <Button variant="ghost" onClick={() => handleEditClick(post)}>
+                  Editar
+                </Button>
+                <Button variant="ghost" onClick={() => handleDeleteClick(post)}>
+                  Excluir
+                </Button>
+              </S.Actions>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </S.Table>
+  </S.TableOnly>
+
+  {/* MOBILE: Lista */}
+  <S.ListOnly>
+  <ul>
+    {filteredPosts.map((post) => (
+      <li key={post._id}>
+        <S.ListHeader>
+          <div className="title-meta">
+            <S.PostTitle title={post.title}>{post.title}</S.PostTitle>
+            <S.Meta>por {post.author}</S.Meta>
+          </div>          
+        </S.ListHeader>
+
+        <S.Snippet title={post.content}>{post.content}</S.Snippet>
+
+        <S.ListActions>
+          <Button variant="ghost" onClick={() => handleEditClick(post)}>
+            Editar
+          </Button>
+          <Button variant="ghost" onClick={() => handleDeleteClick(post)}>
+            Excluir
+          </Button>
+        </S.ListActions>
+      </li>
+    ))}
+  </ul>
+</S.ListOnly>
+</>
+
             </>
           )}
         </Container>

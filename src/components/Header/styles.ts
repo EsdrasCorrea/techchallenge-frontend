@@ -1,5 +1,6 @@
 'use client';
-import styled from 'styled-components';
+import breakpointsMedia from '@/utils/breakpointsMedia';
+import styled, { css } from 'styled-components';
 
 // ... Wrapper, Content, Title, Nav (sem alterações) ...
 export const Wrapper = styled.header`
@@ -13,6 +14,16 @@ export const Content = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  ${breakpointsMedia({    
+    xs: css`
+      flex-direction: column;
+      gap: 12px;
+    `,
+    md: css`
+      flex-direction: row;
+    `
+  })}
 `;
 
 export const Title = styled.h1`
